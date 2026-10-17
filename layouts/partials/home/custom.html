@@ -1,32 +1,153 @@
-{{ $jsHome := resources.Get "js/home.js" | resources.Minify | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
-<div id="background">
-  {{ partial "home/background.html" . }}
-</div>
-<div id="hero" style="display:none">
-  {{ partial "home/hero.html" . }}
-</div>
-<div id="profile" style="display:none">
-  {{ partial "home/profile.html" . }}
-</div>
-<div id="card" style="display:none">
-  {{ partial "home/card.html" . }}
-</div>
-<div id="page" style="display:none">
-  {{ partial "home/page.html" . }}
-</div>
-<section class="max-w-7xl mx-auto px-4">
-  {{ partial "sponsors.html" . }}
-</section>
+{{/* Portfolio homepage. Copy lives in content/_index.<lang>.md front matter. */}}
+{{ $p := .Params }}
+{{ $author := .Site.Params.Author }}
+<div class="pf">
 
-<section class="max-w-7xl mx-auto px-4">
-  {{ partial "contributors.html" . }}
-</section>
+  {{ with $p.hero }}
+  <section class="pf-hero">
+    <div class="pf-hero-copy">
+      {{ with .status }}<p class="pf-status"><span class="pf-dot" aria-hidden="true"></span>{{ . }}</p>{{ end }}
+      <h1 class="pf-display">{{ .title }}</h1>
+      <p class="pf-lead">{{ .text }}</p>
+      <div class="pf-actions">
+        {{ with .primary }}<a class="pf-btn" href="{{ .href }}">{{ .label }}</a>{{ end }}
+        {{ with .secondary }}<a class="pf-link" href="{{ .href }}">{{ .label }} <span aria-hidden="true">→</span></a>{{ end }}
+      </div>
+    </div>
+    <div class="pf-hero-side">
+      {{ with $author.image }}
+        {{ with resources.Get . }}
+          {{ $img := .Fill "480x560 q90 Center" }}
+          <img class="pf-portrait nozoom" src="{{ $img.RelPermalink }}" width="240" height="280"
+            alt="{{ $author.name }}">
+        {{ end }}
+      {{ end }}
+      {{ with .proof }}
+      <a class="pf-proof" href="{{ .href }}" target="_blank" rel="noopener">
+        <span class="pf-proof-head">
+          <span class="pf-mono">{{ .label }}</span>
+          <span class="pf-badge">{{ .state }}</span>
+        </span>
+        <span class="pf-proof-text">{{ .text }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
 
-<section>
-  {{ partial "recent-articles-demo.html" . }}
-</section>
-<script
-  defer
-  type="text/javascript"
-  src="{{ $jsHome.RelPermalink }}"
-  integrity="{{ $jsHome.Data.Integrity }}"></script>
+  {{ with $p.stats }}
+  <section class="pf-stats" aria-label="At a glance">
+    {{ range . }}
+    <div class="pf-stat">
+      <span class="pf-stat-value">{{ .value }}</span>
+      <span class="pf-stat-label">{{ .label }}</span>
+    </div>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ with $p.work }}
+  <section class="pf-section" id="work">
+    <header class="pf-section-head">
+      <h2>{{ .heading }}</h2>
+      {{ with .intro }}<p>{{ . }}</p>{{ end }}
+    </header>
+    <div class="pf-work">
+      {{ range $i, $w := .items }}
+      <article class="pf-work-item">
+        <div class="pf-work-panel" aria-hidden="true">
+          {{ with $w.image }}
+            {{ with resources.Get . }}<img class="nozoom" src="{{ (.Resize "800x webp q85").RelPermalink }}" alt="">{{ end }}
+          {{ else }}
+            <span class="pf-work-index pf-mono">{{ printf "%02d" (add $i 1) }}</span>
+            <span class="pf-work-panel-text">{{ $w.panel }}</span>
+          {{ end }}
+        </div>
+        <div class="pf-work-body">
+          <p class="pf-kicker">{{ $w.kind }}</p>
+          <h3>{{ $w.title }}</h3>
+          <p>{{ $w.text }}</p>
+          {{ with $w.tags }}
+          <ul class="pf-tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+          {{ end }}
+          {{ with $w.links }}
+          <p class="pf-work-links">
+            {{ range . }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}
+          </p>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with $p.services }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <ol class="pf-grid2">
+      {{ range $i, $s := .items }}
+      <li>
+        <span class="pf-num pf-mono">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $s.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  {{ with $p.process }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <ol class="pf-steps">
+      {{ range $i, $s := .items }}
+      <li>
+        <span class="pf-num pf-mono">{{ add $i 1 }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $s.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  {{ with $p.writing }}
+  {{ $posts := where site.RegularPages "Section" "blog" }}
+  {{ with .excludeCategories }}{{ $posts = complement (where $posts "Params.categories" "intersect" .) $posts }}{{ end }}
+  {{ $posts = first (.count | default 3) $posts.ByDate.Reverse }}
+  {{ if $posts }}
+  <section class="pf-section">
+    <header class="pf-section-head pf-section-head-row">
+      <div>
+        <h2>{{ .heading }}</h2>
+        {{ with .intro }}<p>{{ . }}</p>{{ end }}
+      </div>
+      <a class="pf-link" href="{{ "blog/" | relLangURL }}">{{ i18n "recent.show_more" | default "All posts" }} <span aria-hidden="true">→</span></a>
+    </header>
+    <ul class="pf-posts">
+      {{ range $posts }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <span class="pf-post-title">{{ .Title }}</span>
+          <time class="pf-mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+  {{ end }}
+
+  {{ with $p.contact }}
+  <section class="pf-contact" id="contact">
+    <h2 class="pf-display">{{ .heading }}</h2>
+    <p class="pf-lead">{{ .text }}</p>
+    <div class="pf-actions">
+      <a class="pf-btn" href="mailto:{{ .email }}?subject={{ .subject | default "Hello" | urlquery }}">{{ .email }}</a>
+      {{ range .links }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener me">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</div>

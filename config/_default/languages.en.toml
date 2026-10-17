@@ -11,7 +11,7 @@ title = "Alex Tz"
   dateFormat = "2 January 2006"
   # logo = "img/logo.png"
   # secondaryLogo = "img/secondary-logo.png"
-  description = "SalehTZ blog and website"
+  description = "Alex Tz — Flutter developer building mobile apps and websites for startups and businesses. Contributor to the Flutter SDK."
   # copyright = "Copy, _right?_ :thinking_face:"
 
 [params.author]
@@ -22,7 +22,7 @@ title = "Alex Tz"
   headline = "Experienced Flutter Developer"
   bio = "Flutter developer, open-source contributor, tech blogger"
   links = [
-    { email = "mailto:mstalebizade@gmail.com" },
+    { email = "mailto:mstalebizadeh@gmail.com" },
     { github = "https://github.com/salehtz" },
     { linkedin = "https://linkedin.com/in/salehtz" },
 #   { x-twitter = "https://twitter.com/mrtzdev" },
