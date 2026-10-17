@@ -9,7 +9,7 @@ hero:
   status: "Open to new projects"
   title: "Mobile apps and websites, built by a developer whose code ships inside Flutter."
   text: "I'm Alex, a Flutter developer with 5+ years of experience. I design, build and publish cross-platform apps and fast websites for startups and small businesses, from the first sketch to the store release."
-  primary: { label: "Start a project", href: "#contact" }
+  primary: { label: "Start a project", href: "/hire/" }
   secondary: { label: "See selected work", href: "#work" }
   proof:
     label: "flutter/flutter #169854"
@@ -112,6 +112,7 @@ contact:
   email: "mstalebizadeh@gmail.com"
   subject: "New project enquiry"
   links:
+    - { label: "Send a project brief", href: "/hire/", internal: true }
     - { label: "Telegram", href: "https://t.me/anonytz" }
     - { label: "LinkedIn", href: "https://linkedin.com/in/salehtz" }
     - { label: "GitHub", href: "https://github.com/salehtz" }

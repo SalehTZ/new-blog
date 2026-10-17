@@ -97,7 +97,7 @@
     <p class="pf-lead">{{ .text }}</p>
     <div class="pf-actions">
       <a class="pf-btn" href="mailto:{{ .email }}?subject={{ .subject | default "Hello" | urlquery }}">{{ .email }}</a>
-      {{ range .links }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener me">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}
+      {{ range .links }}{{ if .internal }}<a class="pf-link" href="{{ .href }}">{{ .label }} <span aria-hidden="true">→</span></a>{{ else }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener me">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}{{ end }}
     </div>
   </section>
   {{ end }}

@@ -17,8 +17,8 @@
   weight = 30
 
 [[main]]
-  name = "Contact"
-  url = "/#contact"
+  name = "Hire me"
+  pageRef = "hire"
   weight = 40
 
 [[main]]

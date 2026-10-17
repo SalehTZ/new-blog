@@ -83,6 +83,7 @@ contact:
   email: "mstalebizadeh@gmail.com"
   subject: "New project enquiry"
   links:
+    - { label: "ارسال شرح پروژه", href: "/fa/hire/", internal: true }
     - { label: "تلگرام", href: "https://t.me/anonytz" }
     - { label: "لینکدین", href: "https://linkedin.com/in/salehtz" }
     - { label: "گیت‌هاب", href: "https://github.com/salehtz" }

@@ -6,7 +6,7 @@ hero:
   status: "پذیرش پروژه جدید"
   title: "اپلیکیشن موبایل و وبسایت، ساخته‌ی برنامه‌نویسی که کدش داخل خود فلاتر است."
   text: "من الکس هستم، توسعه‌دهنده فلاتر با بیش از ۵ سال تجربه. برای استارتاپ‌ها و کسب‌وکارهای کوچک اپلیکیشن چندسکویی و وبسایت سریع طراحی می‌کنم، می‌سازم و منتشر می‌کنم؛ از اولین طرح تا انتشار در استور."
-  primary: { label: "شروع پروژه", href: "#contact" }
+  primary: { label: "شروع پروژه", href: "/fa/hire/" }
   secondary: { label: "نمونه‌کارها", href: "#work" }
   proof:
     label: "flutter/flutter #169854"
@@ -109,6 +109,7 @@ contact:
   email: "mstalebizadeh@gmail.com"
   subject: "New project enquiry"
   links:
+    - { label: "ارسال شرح پروژه", href: "/fa/hire/", internal: true }
     - { label: "تلگرام", href: "https://t.me/anonytz" }
     - { label: "لینکدین", href: "https://linkedin.com/in/salehtz" }
     - { label: "گیت‌هاب", href: "https://github.com/salehtz" }

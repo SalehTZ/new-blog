@@ -1,0 +1,225 @@
+{{/* Hire page. Copy and prices live in content/hire/index.<lang>.md front matter.
+     The form posts to the Vercel function api/brief.js, which forwards to Telegram. */}}
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $f := $p.form }}
+{{ $email := site.Params.Author.email }}
+<article class="pf pf-hire">
+
+  <header class="pf-hire-hero">
+    {{ with $p.eyebrow }}<p class="pf-kicker">{{ . }}</p>{{ end }}
+    <h1 class="pf-display">{{ $p.headline | default .Title }}</h1>
+    {{ with $p.lead }}<p class="pf-lead">{{ . }}</p>{{ end }}
+    <div class="pf-actions">
+      <a class="pf-btn" href="#brief">{{ $f.heading }}</a>
+      <a class="pf-link" href="mailto:{{ $email }}">{{ $email }}</a>
+    </div>
+  </header>
+
+  {{ with $p.offers }}
+  <section class="pf-section">
+    <header class="pf-section-head">
+      <h2>{{ .heading }}</h2>
+      {{ with .note }}<p>{{ . }}</p>{{ end }}
+    </header>
+    <ul class="pf-offers">
+      {{ range .items }}
+      <li>
+        <h3>{{ .title }}</h3>
+        <p class="pf-offer-price">{{ .price }}</p>
+        <p>{{ .text }}</p>
+        {{ with .typical }}<p class="pf-offer-typical pf-mono">{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section class="pf-section pf-brief" id="brief">
+    <header class="pf-section-head">
+      <h2>{{ $f.heading }}</h2>
+      {{ with $f.intro }}<p>{{ . }}</p>{{ end }}
+    </header>
+
+    <form class="pf-form" id="brief-form" novalidate
+      data-endpoint="/api/brief" data-email="{{ $email }}" data-lang="{{ .Language.Lang }}"
+      data-sending="{{ $f.labels.sending }}">
+      <div class="pf-form-row">
+        <div class="pf-field">
+          <label for="bf-name">{{ $f.labels.name }}</label>
+          <input id="bf-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="bf-name-err">
+          <p class="pf-field-err" id="bf-name-err" data-msg="{{ $f.errors.name }}" aria-live="polite"></p>
+        </div>
+        <div class="pf-field">
+          <label for="bf-email">{{ $f.labels.email }}</label>
+          <input id="bf-email" name="email" type="email" autocomplete="email" required maxlength="200" dir="ltr" aria-describedby="bf-email-err">
+          <p class="pf-field-err" id="bf-email-err" data-msg="{{ $f.errors.email }}" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="pf-field">
+        <label for="bf-company">{{ $f.labels.company }}</label>
+        <input id="bf-company" name="company" autocomplete="organization" maxlength="160">
+      </div>
+
+      <fieldset class="pf-field">
+        <legend>{{ $f.labels.type }}</legend>
+        <div class="pf-chips">
+          {{ range $i, $t := $f.types }}
+          <label class="pf-chip"><input type="radio" name="type" value="{{ $t }}" {{ if eq $i 0 }}checked{{ end }}><span>{{ $t }}</span></label>
+          {{ end }}
+        </div>
+      </fieldset>
+
+      <div class="pf-form-row">
+        <div class="pf-field">
+          <label for="bf-budget">{{ $f.labels.budget }}</label>
+          <select id="bf-budget" name="budget">
+            {{ range $f.budgets }}<option>{{ . }}</option>{{ end }}
+          </select>
+        </div>
+        <div class="pf-field">
+          <label for="bf-timeline">{{ $f.labels.timeline }}</label>
+          <select id="bf-timeline" name="timeline">
+            {{ range $f.timelines }}<option>{{ . }}</option>{{ end }}
+          </select>
+        </div>
+      </div>
+
+      <div class="pf-field">
+        <label for="bf-message">{{ $f.labels.message }}</label>
+        <textarea id="bf-message" name="message" rows="6" required maxlength="4000"
+          placeholder="{{ $f.labels.messageHint }}" aria-describedby="bf-message-err"></textarea>
+        <p class="pf-field-err" id="bf-message-err" data-msg="{{ $f.errors.message }}" aria-live="polite"></p>
+      </div>
+
+      <div class="pf-field">
+        <label for="bf-links">{{ $f.labels.links }}</label>
+        <input id="bf-links" name="links" maxlength="600" dir="ltr" placeholder="{{ $f.labels.linksHint }}">
+      </div>
+
+      {{/* Spam trap: hidden from people, filled in by bots. */}}
+      <div class="pf-hp" aria-hidden="true">
+        <label for="bf-website">Website</label>
+        <input id="bf-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="pf-form-actions">
+        <button class="pf-btn" type="submit">{{ $f.labels.submit }}</button>
+      </div>
+
+      <div class="pf-form-status" role="status" aria-live="polite">
+        <p class="pf-form-ok" hidden>{{ $f.success }}</p>
+        <div class="pf-form-fail" hidden>
+          <p>{{ $f.errors.send }}</p>
+          <a class="pf-btn" href="#" data-mailto>{{ $f.errors.emailButton }}</a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  {{ with $p.process }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <ol class="pf-steps">
+      {{ range $i, $s := .items }}
+      <li>
+        <span class="pf-num pf-mono">{{ add $i 1 }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $s.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  {{ with $p.faq }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <dl class="pf-faq">
+      {{ range .items }}<div><dt>{{ .q }}</dt><dd>{{ .a }}</dd></div>{{ end }}
+    </dl>
+  </section>
+  {{ end }}
+
+</article>
+
+<script>
+(function () {
+  var form = document.getElementById("brief-form");
+  if (!form) return;
+  var startedAt = Date.now();
+  var button = form.querySelector('button[type="submit"]');
+  var ok = form.querySelector(".pf-form-ok");
+  var fail = form.querySelector(".pf-form-fail");
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function value(name) {
+    var el = form.elements[name];
+    return el ? (el.value || "").trim() : "";
+  }
+  function setError(name, show) {
+    var input = form.elements[name];
+    var err = document.getElementById("bf-" + name + "-err");
+    input.setAttribute("aria-invalid", show ? "true" : "false");
+    err.textContent = show ? err.dataset.msg : "";
+  }
+  function validate() {
+    var bad = [];
+    if (!value("name")) bad.push("name");
+    if (!emailRe.test(value("email"))) bad.push("email");
+    if (value("message").length < 20) bad.push("message");
+    ["name", "email", "message"].forEach(function (n) { setError(n, bad.indexOf(n) !== -1); });
+    if (bad.length) form.elements[bad[0]].focus();
+    return bad.length === 0;
+  }
+  function payload() {
+    var type = form.querySelector('input[name="type"]:checked');
+    return {
+      name: value("name"), email: value("email"), company: value("company"),
+      type: type ? type.value : "", budget: value("budget"), timeline: value("timeline"),
+      message: value("message"), links: value("links"), website: value("website"),
+      lang: form.dataset.lang, elapsed: Date.now() - startedAt
+    };
+  }
+  function mailto(d) {
+    var body = [
+      "Name: " + d.name, "Email: " + d.email, d.company && "Company: " + d.company,
+      "Type: " + d.type, "Budget: " + d.budget, "Timeline: " + d.timeline,
+      d.links && "Links: " + d.links, "", d.message
+    ].filter(function (l) { return l !== "" && l; }).join("\n");
+    return "mailto:" + form.dataset.email + "?subject=" + encodeURIComponent("Project brief: " + d.type) +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  ["name", "email", "message"].forEach(function (n) {
+    form.elements[n].addEventListener("blur", function () {
+      if (form.elements[n].getAttribute("aria-invalid") === "true") validate();
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ok.hidden = true; fail.hidden = true;
+    if (!validate()) return;
+    var d = payload();
+    var label = button.textContent;
+    button.disabled = true; button.textContent = form.dataset.sending;
+    fetch(form.dataset.endpoint, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d)
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok; }); })
+      .catch(function () { return false; })
+      .then(function (sent) {
+        button.disabled = false; button.textContent = label;
+        if (sent) {
+          form.reset(); ok.hidden = false; ok.focus && ok.setAttribute("tabindex", "-1"); ok.focus();
+        } else {
+          fail.querySelector("[data-mailto]").href = mailto(d);
+          fail.hidden = false;
+        }
+      });
+  });
+})();
+</script>
+{{ end }}

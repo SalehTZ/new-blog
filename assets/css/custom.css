@@ -533,3 +533,127 @@ html[lang="fa"] .pf-work-panel-text { letter-spacing: 0; line-height: 1.3; }
 .pf-donate-addr button:active { transform: translateY(1px); }
 .pf-timeline .pf-kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
 .pf-timeline .pf-kicker a:hover { opacity: 0.8; }
+
+/* ---------- Hire page (layouts/hire/single.html) ---------- */
+
+.pf-hire-hero { padding-top: 3rem; max-width: 46rem; }
+.pf-hire-hero .pf-display { margin-top: 0.75rem; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.75rem); }
+
+.pf-offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 800px) { .pf-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-offers li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 1.1rem;
+  background: var(--pf-surface);
+}
+.pf-offers h3 { font-size: 1.2rem; font-weight: 600; }
+.pf-offer-price {
+  margin-top: 0.35rem;
+  font-family: var(--pf-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--pf-accent);
+  font-variant-numeric: tabular-nums;
+}
+.pf-offers li > p:not(.pf-offer-price):not(.pf-offer-typical) { margin-top: 0.6rem; line-height: 1.65; color: var(--pf-muted); }
+.pf-offer-typical { margin-top: auto; padding-top: 1rem; font-size: 0.75rem; color: var(--pf-muted); }
+
+/* Form */
+.pf-brief { scroll-margin-top: 6rem; }
+.pf-form {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 46rem;
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2rem);
+  border: 1px solid var(--pf-line);
+  border-radius: 1.25rem;
+  background: var(--pf-surface);
+}
+.pf-form-row { display: grid; gap: 1.35rem; }
+@media (min-width: 640px) { .pf-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-field { display: grid; gap: 0.45rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.pf-field label, .pf-field legend { font-size: 0.875rem; font-weight: 500; color: var(--pf-ink); padding: 0; }
+.pf-field legend { margin-bottom: 0.45rem; }
+.pf-field input, .pf-field select, .pf-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 0.65rem;
+  background: rgba(var(--color-neutral-50), 0.9);
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dark .pf-field input, .dark .pf-field select, .dark .pf-field textarea { background: rgba(var(--site-bg-dark), 0.8); }
+.pf-field textarea { resize: vertical; min-height: 9rem; line-height: 1.6; }
+.pf-field input::placeholder, .pf-field textarea::placeholder { color: var(--pf-muted); opacity: 0.7; }
+.pf-field input:focus, .pf-field select:focus, .pf-field textarea:focus {
+  outline: none;
+  border-color: rgba(var(--color-primary-500), 0.9);
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-400), 0.25);
+}
+.pf-field [aria-invalid="true"] { border-color: rgb(220, 80, 70); }
+.pf-field-err { margin: 0; min-height: 0; font-size: 0.8rem; color: rgb(205, 70, 60); }
+.dark .pf-field-err { color: rgb(255, 130, 115); }
+.pf-field-err:empty { display: none; }
+
+.pf-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pf-chip { position: relative; cursor: pointer; }
+.pf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pf-chip span {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pf-chip:hover span { border-color: rgba(var(--color-primary-400), 0.6); }
+.pf-chip input:checked + span {
+  border-color: rgba(var(--color-primary-500), 0.9);
+  background: rgba(var(--color-primary-400), 0.18);
+  font-weight: 500;
+}
+.pf-chip input:focus-visible + span { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
+
+.pf-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pf-form-actions { display: flex; }
+.pf-form .pf-btn { border: 0; cursor: pointer; }
+.pf-form .pf-btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.pf-form-status:empty { display: none; }
+.pf-form-ok {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: rgba(var(--color-primary-400), 0.16);
+  color: var(--pf-ink);
+  font-weight: 500;
+}
+.pf-form-fail { display: grid; gap: 0.75rem; justify-items: start; padding: 0.9rem 1rem; border-radius: 0.7rem; background: rgba(220, 80, 70, 0.1); }
+.pf-form-fail[hidden], .pf-form-ok[hidden] { display: none; }
+.pf-form-fail p { margin: 0; font-size: 0.925rem; }
+
+/* FAQ as a two-column list, not an accordion */
+.pf-faq { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--pf-line); }
+@media (min-width: 800px) { .pf-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; } }
+.pf-faq > div { padding: 1.5rem 0; border-bottom: 1px solid var(--pf-line); }
+.pf-faq dt { font-weight: 600; color: var(--pf-ink); }
+.pf-faq dd { margin: 0.5rem 0 0; line-height: 1.65; color: var(--pf-muted); }
+
+/* "Hire me" stands out in the desktop menu. Only the nav link carries both
+   aria-label and title; the language switcher's /hire/ link has neither. */
+a[href$="/hire/"][aria-label][title] {
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.55rem;
+  background: rgb(var(--color-primary-400));
+  transition: background-color 0.2s ease;
+}
+a[href$="/hire/"][aria-label][title]:hover { background: rgb(var(--color-primary-300)); }
+a[href$="/hire/"][aria-label][title] span { color: rgb(var(--color-neutral-900)) !important; text-decoration: none !important; }
+a[href$="/hire/"][aria-label][title] span::after { display: none; }

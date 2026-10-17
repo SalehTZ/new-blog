@@ -17,8 +17,8 @@
   weight = 30
 
 [[main]]
-  name = "تماس"
-  url = "/fa/#contact"
+  name = "همکاری"
+  pageRef = "hire"
   weight = 40
 
 [[main]]
