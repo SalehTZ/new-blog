@@ -1,0 +1,35 @@
+{{ $d := hugo.Data.donate }}
+{{ $t := index $d.text (.page.Language.Lang) | default $d.text.en }}
+<aside class="pf-donate" aria-labelledby="donate-heading">
+  <h2 id="donate-heading">{{ $t.heading }}</h2>
+  <p>{{ index $t .key }}</p>
+  <details>
+    <summary>{{ $t.show }}</summary>
+    <p class="pf-donate-warning">{{ $t.warning }}</p>
+    <ul>
+      {{ range $d.networks }}
+      <li>
+        <div class="pf-donate-net">
+          <strong>{{ .name }}</strong>
+          <span class="pf-mono">{{ $t.pick }}: {{ .pick }} · {{ .send }}</span>
+        </div>
+        <div class="pf-donate-addr">
+          <code dir="ltr">{{ .address }}</code>
+          <button type="button" data-copy="{{ .address }}" data-done="{{ $t.copied }}">{{ $t.copy }}</button>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </details>
+</aside>
+<script>
+  document.querySelectorAll(".pf-donate [data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var label = b.textContent;
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = b.dataset.done;
+        setTimeout(function () { b.textContent = label; }, 1600);
+      });
+    });
+  });
+</script>

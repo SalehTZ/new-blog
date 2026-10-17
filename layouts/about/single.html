@@ -1,0 +1,106 @@
+{{/* About page. Copy lives in content/about/index.<lang>.md front matter;
+     the markdown body is the personal story. Styles: .pf-* in assets/css/custom.css. */}}
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $author := .Site.Params.Author }}
+<article class="pf pf-about">
+
+  <header class="pf-about-hero">
+    <div>
+      {{ with $p.eyebrow }}<p class="pf-kicker">{{ . }}</p>{{ end }}
+      <h1 class="pf-display">{{ $p.headline | default .Title }}</h1>
+      <div class="pf-about-story">{{ .Content }}</div>
+      {{ with $p.facts }}
+      <dl class="pf-facts">
+        {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value | markdownify }}</dd></div>{{ end }}
+      </dl>
+      {{ end }}
+    </div>
+    {{ with $author.image }}
+      {{ with resources.Get . }}
+        {{ $img := .Fill "520x640 q90 Center" }}
+        <img class="pf-portrait pf-about-portrait nozoom" src="{{ $img.RelPermalink }}" width="260" height="320" alt="{{ $author.name }}">
+      {{ end }}
+    {{ end }}
+  </header>
+
+  {{ with $p.principles }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <ol class="pf-grid2">
+      {{ range $i, $s := .items }}
+      <li>
+        <span class="pf-num pf-mono">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $s.text | markdownify }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  {{ with $p.experience }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <ol class="pf-timeline">
+      {{ range .items }}
+      <li>
+        <span class="pf-timeline-when pf-mono">{{ .when }}</span>
+        <div>
+          <h3>{{ .role }}</h3>
+          <p class="pf-kicker">{{ with .href }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .where }}{{ with .href }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}</p>
+          {{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  {{ with $p.opensource }}
+  <section class="pf-section">
+    <header class="pf-section-head">
+      <h2>{{ .heading }}</h2>
+      {{ with .intro }}<p>{{ . | markdownify }}</p>{{ end }}
+    </header>
+    <ul class="pf-oss">
+      {{ range .items }}
+      <li>
+        <a href="{{ .href }}" target="_blank" rel="noopener">
+          <span class="pf-oss-title">{{ .title }} <span aria-hidden="true">&#8599;&#xFE0E;</span></span>
+          <span class="pf-oss-text">{{ .text }}</span>
+          {{ with .meta }}<span class="pf-oss-meta pf-mono">{{ . }}</span>{{ end }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with $p.toolbox }}
+  <section class="pf-section">
+    <header class="pf-section-head"><h2>{{ .heading }}</h2></header>
+    <div class="pf-toolbox">
+      {{ range .groups }}
+      <div>
+        <h3 class="pf-kicker">{{ .name }}</h3>
+        <ul class="pf-tags">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with $p.contact }}
+  <section class="pf-contact">
+    <h2 class="pf-display">{{ .heading }}</h2>
+    <p class="pf-lead">{{ .text }}</p>
+    <div class="pf-actions">
+      <a class="pf-btn" href="mailto:{{ .email }}?subject={{ .subject | default "Hello" | urlquery }}">{{ .email }}</a>
+      {{ range .links }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener me">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</article>
+{{ end }}

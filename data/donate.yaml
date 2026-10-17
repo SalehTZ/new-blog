@@ -1,0 +1,39 @@
+# Crypto donation addresses, copied from the Snag README (checksum-verified there).
+# Keep in sync with github.com/SalehTZ/snag if they ever change. Listed cheapest network first.
+networks:
+  - name: "BNB Smart Chain"
+    pick: "BSC / BEP20"
+    send: "BNB, USDT"
+    address: "0xDc131f09a194957EAdD1c069765BF9e78013Ac8C"
+  - name: "Tron"
+    pick: "TRON / TRC20"
+    send: "TRX, USDT"
+    address: "TPmJbZpicJEaG9Vj5sMLBmKvzMnyn7Bkxt"
+  - name: "Ethereum"
+    pick: "ETH / ERC20"
+    send: "ETH, USDT"
+    address: "0xDc131f09a194957EAdD1c069765BF9e78013Ac8C"
+  - name: "Bitcoin"
+    pick: "BTC (SegWit)"
+    send: "BTC"
+    address: "bc1qahd3arfp90rpny73dp9unjhcdl32mmnkrln7uy"
+
+text:
+  en:
+    heading: "Found this useful?"
+    blog: "My posts are free and stay that way. If one saved you time, you can buy me a coffee in crypto."
+    snag: "Snag is free and always will be. Donations pay for build machines, code-signing certificates and the hours spent keeping up with sites that change."
+    show: "Donate with crypto"
+    warning: "Send only on the network shown. Coins sent on a different network can be lost for good."
+    pick: "On exchanges, pick"
+    copy: "Copy"
+    copied: "Copied"
+  fa:
+    heading: "به کارتان آمد؟"
+    blog: "نوشته‌هایم رایگان است و رایگان می‌ماند. اگر یکی از آن‌ها وقتتان را نجات داد، می‌توانید با رمزارز یک قهوه مهمانم کنید."
+    snag: "Snag رایگان است و رایگان می‌ماند. حمایت‌ها صرف سرور بیلد، گواهی امضای کد و ساعت‌هایی می‌شود که صرف همگام ماندن با سایت‌های در حال تغییر می‌شود."
+    show: "حمایت با رمزارز"
+    warning: "فقط روی شبکه‌ی نوشته‌شده ارسال کنید. ارز ارسال‌شده روی شبکه‌ی دیگر ممکن است برای همیشه از دست برود."
+    pick: "در صرافی انتخاب کنید"
+    copy: "کپی"
+    copied: "کپی شد"

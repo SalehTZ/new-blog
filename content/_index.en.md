@@ -33,6 +33,12 @@ work:
       image: "img/work/smart-home.webp"
       alt: "Dark dashboard of a smart-home app showing room tabs and device cards for lights, curtains, climate and music"
       tags: ["Flutter", "MQTT", "UDP", "Riverpod", "Desktop + Web"]
+    - title: "Food-truck finder"
+      kind: "Client · consumer app"
+      text: "A discovery app with custom map interactions and live vendor locations. Menus open instantly, which roughly halved the time people spent looking for food."
+      image: "img/work/food-truck.webp"
+      alt: "Three phone screens of the food-truck app with sample data: home, a map of nearby trucks, and a truck's menu"
+      tags: ["Flutter", "Maps", "Realtime", "Geolocation"]
     - title: "Snag"
       kind: "Open source · app + website"
       text: "A media downloader for Linux, Windows, macOS and Android from one Flutter codebase. A Dart engine drives yt-dlp on desktop and a Kotlin bridge does it on Android. Full English and Persian UI, end-to-end tests, and its own bilingual landing site."
@@ -69,11 +75,6 @@ work:
       links:
         - { label: "Cafe Bazaar", href: "https://cafebazaar.ir/app/ir.salehtz.minroob" }
         - { label: "Myket", href: "https://myket.ir/app/ir.salehtz.minroob" }
-    - title: "Food-truck finder"
-      kind: "Client · consumer app"
-      text: "A discovery app with custom map interactions and live vendor locations. Menus open instantly, which roughly halved the time people spent looking for food."
-      panel: "Live map · vendor tracking"
-      tags: ["Flutter", "Maps", "Realtime", "Geolocation"]
 
 services:
   heading: "What I can build for you"

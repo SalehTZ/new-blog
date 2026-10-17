@@ -4,6 +4,7 @@ date: 2026-10-05T10:00:00+03:30
 draft: false
 description: "دانلودر رسانه‌ی متن‌باز برای لینوکس، ویندوز، مک و اندروید، به همراه وبسایت دوزبانه"
 weight: 10
+donate: "snag"
 showDate: false
 showAuthor: false
 showReadingTime: false

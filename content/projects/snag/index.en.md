@@ -4,6 +4,7 @@ date: 2026-10-05T10:00:00+03:30
 draft: false
 description: "Open-source media downloader for Linux, Windows, macOS and Android, plus its bilingual landing site"
 weight: 10
+donate: "snag"
 showDate: false
 showAuthor: false
 showReadingTime: false
