@@ -20,7 +20,7 @@ hero:
 stats:
   - { value: "5+", label: "years building with Flutter" }
   - { value: "SDK", label: "merged pull requests in Flutter itself" }
-  - { value: "2", label: "of my own apps live in Android stores" }
+  - { value: "3", label: "of my own apps live in app stores" }
   - { value: "pub.dev", label: "published Dart package, json2dartgen" }
 
 work:
@@ -29,30 +29,51 @@ work:
   items:
     - title: "Smart-home control app"
       kind: "Client · IoT manufacturer"
-      text: "One Flutter codebase that controls home devices from phone, desktop and browser. Talks to hundreds of devices at once over UDP and MQTT, with live state updates."
-      panel: "UDP · MQTT · real-time"
+      text: "One Flutter codebase that controls home devices from phone, tablet, desktop and browser. Talks to hundreds of devices at once over UDP and MQTT, with live state updates."
+      image: "img/work/smart-home.webp"
+      alt: "Dark dashboard of a smart-home app showing room tabs and device cards for lights, curtains, climate and music"
       tags: ["Flutter", "MQTT", "UDP", "Riverpod", "Desktop + Web"]
-    - title: "Food-truck finder"
-      kind: "Client · consumer app"
-      text: "A discovery app with custom map interactions and live vendor locations. Menus open instantly, which roughly halved the time people spent looking for food."
-      panel: "Live map · vendor tracking"
-      tags: ["Flutter", "Maps", "Realtime", "Geolocation"]
+    - title: "Snag"
+      kind: "Open source · app + website"
+      text: "A media downloader for Linux, Windows, macOS and Android from one Flutter codebase. A Dart engine drives yt-dlp on desktop and a Kotlin bridge does it on Android. Full English and Persian UI, end-to-end tests, and its own bilingual landing site."
+      image: "img/work/snag.webp"
+      alt: "Snag running as a desktop window and on a phone, showing the paste-a-link screen"
+      tags: ["Flutter", "Kotlin", "Desktop + Android", "i18n", "Static site"]
+      links:
+        - { label: "Website", href: "https://salehtz.github.io/snag/" }
+        - { label: "Source on GitHub", href: "https://github.com/SalehTZ/snag" }
+    - title: "Harfako"
+      kind: "My product · released"
+      text: "A Persian crossword game with a custom on-screen Farsi keyboard, daily challenges, a coin and hint economy, streaks and achievements, and in-app purchases for two app stores."
+      image: "img/work/harfako.webp"
+      alt: "Three phone screens of the Harfako crossword game: a puzzle grid, a solved puzzle, and dark mode"
+      tags: ["Flutter", "RTL", "In-app purchases", "Game design"]
+      links:
+        - { label: "Cafe Bazaar", href: "https://cafebazaar.ir/app/ir.salehtz.jadvalino" }
+        - { label: "Myket", href: "https://myket.ir/app/ir.salehtz.jadvalino" }
     - title: "QamarNama"
       kind: "My product · released"
-      text: "A Persian lunar-calendar app that answers one question at a glance: is the moon in Scorpio today? Jalali calendar, right-to-left UI, published on two app stores."
-      panel: "RTL · Jalali calendar"
-      tags: ["Flutter", "RTL", "Localization"]
+      text: "A Persian lunar-calendar app that answers one question at a glance: is the moon in Scorpio today? Exact entry and exit times, Jalali calendar, a moon explorer, reminders, and a right-to-left UI."
+      image: "img/work/qamarnama.webp"
+      alt: "Three phone screens of QamarNama: day details, the Jalali calendar, and the moon explorer"
+      tags: ["Flutter", "RTL", "Localization", "Astronomy"]
       links:
         - { label: "Cafe Bazaar", href: "https://cafebazaar.ir/app/ir.salehtz.qamarnama.bazaar" }
         - { label: "Myket", href: "https://myket.ir/app/ir.salehtz.qamarnama.myket" }
     - title: "Mineroob"
       kind: "My product · released"
-      text: "A modern, ad-free Minesweeper for Android with three difficulty tiers and fully offline play. Small, fast, and polished down to the tap feedback."
-      panel: "Offline · no ads"
+      text: "A modern, ad-free Minesweeper for Android with three difficulty tiers, six color themes and fully offline play. Small, fast, and polished down to the tap feedback."
+      image: "img/work/mineroob.webp"
+      alt: "Three phone screens of Mineroob: the home screen, a game in progress, and theme settings"
       tags: ["Flutter", "Game logic", "Android"]
       links:
         - { label: "Cafe Bazaar", href: "https://cafebazaar.ir/app/ir.salehtz.minroob" }
         - { label: "Myket", href: "https://myket.ir/app/ir.salehtz.minroob" }
+    - title: "Food-truck finder"
+      kind: "Client · consumer app"
+      text: "A discovery app with custom map interactions and live vendor locations. Menus open instantly, which roughly halved the time people spent looking for food."
+      panel: "Live map · vendor tracking"
+      tags: ["Flutter", "Maps", "Realtime", "Geolocation"]
 
 services:
   heading: "What I can build for you"

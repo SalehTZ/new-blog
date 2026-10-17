@@ -1,7 +1,7 @@
 ---
 title: "Projects"
-draft: true
-description: "Apps I've built and shipped, plus a few still in the oven"
+draft: false
+description: "Apps and sites I designed, built and shipped"
 showDate: false
 showAuthor: false
 showHero: false
@@ -10,8 +10,12 @@ showSummary: true
 orderByWeight: true
 groupByYear: false
 cardViewScreenWidth: false
+showWordCount: false
+cascade:
+  showWordCount: false
+  showReadingTime: false
 ---
 
 {{< lead >}}
-A collection of the apps I build outside of work — mostly Flutter, mostly solving a problem I had myself. Short version below; click through for details on each.
+Products I designed, built and shipped myself, from store-published Android apps to a cross-platform open-source tool with its own website. Client work is summarized on the [homepage](/#work).
 {{< /lead >}}

@@ -3,7 +3,7 @@ title: "کروز — دفترچه نگهداری خودرو"
 date: 2026-08-17T10:00:00+03:30
 draft: true
 description: "اپلیکیشنی برای ثبت و پیگیری تاریخچه سرویس خودرو"
-weight: 40
+weight: 70
 showDate: false
 showAuthor: false
 showReadingTime: false

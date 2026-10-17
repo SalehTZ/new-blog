@@ -1,6 +1,6 @@
 ---
 title: "پروژه‌ها"
-draft: true
+draft: false
 description: "اپلیکیشن‌هایی که ساخته و منتشر کرده‌ام، به همراه چند پروژه در حال توسعه"
 showDate: false
 showAuthor: false
@@ -10,6 +10,10 @@ showSummary: true
 orderByWeight: true
 groupByYear: false
 cardViewScreenWidth: false
+showWordCount: false
+cascade:
+  showWordCount: false
+  showReadingTime: false
 ---
 
 {{< lead >}}

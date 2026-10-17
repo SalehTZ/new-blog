@@ -3,7 +3,7 @@ title: "قدرت عادت"
 date: 2026-08-17T10:00:00+03:30
 draft: true
 description: "بولت‌ژورنال و ردیاب عادت فارسی‌زبان، ساخته‌شده با Flutter"
-weight: 30
+weight: 60
 showDate: false
 showAuthor: false
 showReadingTime: false

@@ -3,7 +3,7 @@ title: "Cruise — Car Maintenance Log"
 date: 2026-08-17T10:00:00+03:30
 draft: true
 description: "An app for logging and tracking a vehicle's maintenance history"
-weight: 40
+weight: 70
 showDate: false
 showAuthor: false
 showReadingTime: false

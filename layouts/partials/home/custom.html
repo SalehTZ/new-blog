@@ -55,9 +55,17 @@
     <div class="pf-work">
       {{ range $i, $w := .items }}
       <article class="pf-work-item">
-        <div class="pf-work-panel" aria-hidden="true">
+        <div class="pf-work-panel{{ if $w.image }} pf-work-panel-img{{ end }}"{{ if not $w.image }} aria-hidden="true"{{ end }}>
           {{ with $w.image }}
-            {{ with resources.Get . }}<img class="nozoom" src="{{ (.Resize "800x webp q85").RelPermalink }}" alt="">{{ end }}
+            {{ with resources.Get . }}
+              {{ $sm := .Resize "800x webp q85" }}
+              {{ $lg := .Resize "1400x webp q85" }}
+              <img class="nozoom" src="{{ $sm.RelPermalink }}"
+                srcset="{{ $sm.RelPermalink }} 800w, {{ $lg.RelPermalink }} 1400w"
+                sizes="(min-width: 900px) 560px, 100vw"
+                width="{{ $sm.Width }}" height="{{ $sm.Height }}" loading="lazy" decoding="async"
+                alt="{{ $w.alt | default $w.title }}">
+            {{ end }}
           {{ else }}
             <span class="pf-work-index pf-mono">{{ printf "%02d" (add $i 1) }}</span>
             <span class="pf-work-panel-text">{{ $w.panel }}</span>

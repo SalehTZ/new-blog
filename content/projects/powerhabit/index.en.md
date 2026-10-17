@@ -3,7 +3,7 @@ title: "PowerHabit"
 date: 2026-08-17T10:00:00+03:30
 draft: true
 description: "A gamified Persian bullet journal and habit tracker built in Flutter"
-weight: 30
+weight: 60
 showDate: false
 showAuthor: false
 showReadingTime: false

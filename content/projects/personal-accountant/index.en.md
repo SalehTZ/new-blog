@@ -3,7 +3,7 @@ title: "Personal Accountant"
 date: 2026-08-17T10:00:00+03:30
 draft: true
 description: "A personal finance and expense tracker built with Flutter"
-weight: 50
+weight: 80
 showDate: false
 showAuthor: false
 showReadingTime: false
