@@ -1,9 +1,9 @@
 {{ $d := hugo.Data.donate }}
 {{ $t := index $d.text (.page.Language.Lang) | default $d.text.en }}
-<aside class="pf-donate" aria-labelledby="donate-heading">
-  <h2 id="donate-heading">{{ $t.heading }}</h2>
+<aside class="pf-donate{{ if .banner }} pf-donate-banner{{ end }}" id="donate" aria-labelledby="donate-heading">
+  <h2 id="donate-heading">{{ index $t (printf "%sHeading" .key) | default $t.heading }}</h2>
   <p>{{ index $t .key }}</p>
-  <details>
+  <details{{ if .open }} open{{ end }}>
     <summary>{{ $t.show }}</summary>
     <p class="pf-donate-warning">{{ $t.warning }}</p>
     <ul>

@@ -6,6 +6,7 @@ description: "Alex Tz, Flutter developer building mobile apps and websites for c
 
 # The body below is the personal story; everything else here drives layouts/about/single.html.
 
+donate: true
 eyebrow: "About"
 headline: "I build Flutter apps and websites, and I fix Flutter when it gets in the way."
 

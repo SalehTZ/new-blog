@@ -10,6 +10,10 @@
       {{ with $p.eyebrow }}<p class="pf-kicker">{{ . }}</p>{{ end }}
       <h1 class="pf-display">{{ $p.headline | default .Title }}</h1>
       <div class="pf-about-story">{{ .Content }}</div>
+      {{ if $p.donate }}
+        {{ $dt := index hugo.Data.donate.text .Language.Lang | default hugo.Data.donate.text.en }}
+        <a class="pf-btn pf-btn-gold" href="#donate">{{ $dt.button }} <span aria-hidden="true">&#9829;&#xFE0E;</span></a>
+      {{ end }}
       {{ with $p.facts }}
       <dl class="pf-facts">
         {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value | markdownify }}</dd></div>{{ end }}
@@ -100,6 +104,10 @@
       {{ range .links }}{{ if .internal }}<a class="pf-link" href="{{ .href }}">{{ .label }} <span aria-hidden="true">→</span></a>{{ else }}<a class="pf-link" href="{{ .href }}" target="_blank" rel="noopener me">{{ .label }} <span aria-hidden="true">&#8599;&#xFE0E;</span></a>{{ end }}{{ end }}
     </div>
   </section>
+  {{ end }}
+
+  {{ if $p.donate }}
+    {{ partial "donate.html" (dict "page" . "key" "about" "open" true "banner" true) }}
   {{ end }}
 
 </article>
