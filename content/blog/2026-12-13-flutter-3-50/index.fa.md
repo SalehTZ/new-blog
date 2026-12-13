@@ -1,7 +1,7 @@
 ---
 title: "تازه‌های Flutter 3.50 و Dart 3.14 — و مهاجرتِ جواب داد"
 date: "2026-12-13T10:00:00+03:30"
-draft: true
+draft: false
 description: "Flutter 3.50 کتابخونه‌ی material.dart رو deprecated کرده، Dart 3.14 ابزار dart migrate رو اضافه کرده و CocoaPods هم همین ماه فریز می‌شه. مهاجرت رو روی یه اپ واقعی از نوع قدیمی اجرا کردم — اینم ترتیب دقیقی که جواب داد، و اونی که هیچ کاری نکرد."
 tags:
   - "flutter"

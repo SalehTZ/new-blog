@@ -1,7 +1,7 @@
 ---
 title: "What's New in Flutter 3.50 and Dart 3.14 — and the Migration That Actually Worked"
 date: "2026-12-13T10:00:00+03:30"
-draft: true
+draft: false
 description: "Flutter 3.50 deprecates material.dart, Dart 3.14 adds dart migrate, and CocoaPods is freezing this month. I ran the migration on a real old-style app — here is the exact sequence that worked, and the one that did nothing."
 tags:
   - "flutter"

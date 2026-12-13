@@ -1,7 +1,7 @@
 ---
 title: "I Ran My Own Mini Flutter Bench: 5 Agent Trials on a Persian RTL Task"
 date: "2026-12-13T10:00:00+03:30"
-draft: true
+draft: false
 description: "Google's Flutter Bench grades AI coding agents on 14 real Flutter tasks. Only 54% of runs passed its localization task. So I ran the same idea at kitchen-table scale: one Persian localization + RTL overflow task, five clean-room agent trials, graded by tests I wrote and kept hidden."
 tags:
   - "flutter"
