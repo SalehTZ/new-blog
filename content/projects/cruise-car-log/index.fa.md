@@ -20,5 +20,5 @@ showHero: false
 نگهداری سوابق و یادآوری‌ها در یک جا، به‌جای رسیدهای پراکنده و حافظه.
 
 {{< gallery >}}
-  <img src="screenshot-1.png" class="grid-w50" />
+  <img src="screenshot-1.webp" class="grid-w50" />
 {{< /gallery >}}

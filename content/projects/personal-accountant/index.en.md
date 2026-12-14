@@ -18,5 +18,5 @@ A personal finance and expense tracker built with Flutter.
 {{< badge >}}In Development{{< /badge >}}
 
 {{< gallery >}}
-  <img src="screenshot-1.png" class="grid-w50" />
+  <img src="screenshot-1.webp" class="grid-w50" />
 {{< /gallery >}}

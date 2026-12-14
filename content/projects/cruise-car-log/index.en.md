@@ -20,5 +20,5 @@ An app for logging and tracking a vehicle's maintenance history.
 Keeps service records and reminders in one place instead of scattered receipts and memory.
 
 {{< gallery >}}
-  <img src="screenshot-1.png" class="grid-w50" />
+  <img src="screenshot-1.webp" class="grid-w50" />
 {{< /gallery >}}

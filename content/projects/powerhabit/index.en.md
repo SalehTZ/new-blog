@@ -20,5 +20,5 @@ A gamified, Persian-language (RTL, Jalali calendar) bullet journal and habit tra
 Daily "quests" with a progress ring, GitHub-style Jalali-year heatmaps per habit, a free-text/photo journal browsed by month, a self-resetting shopping list, and streak-based achievements.
 
 {{< gallery >}}
-  <img src="screenshot-1.png" class="grid-w50" />
+  <img src="screenshot-1.webp" class="grid-w50" />
 {{< /gallery >}}
