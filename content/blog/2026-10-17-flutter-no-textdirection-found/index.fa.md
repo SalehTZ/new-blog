@@ -1,7 +1,7 @@
 ---
 title: "خطای Flutter: No TextDirection found و راه درست کردنش"
 date: "2026-10-17T09:30:00+03:30"
-draft: true
+draft: false
 description: "این assertion فلاتر یعنی چی، از کجا می‌آد، و چطور layout بنویسیم که در راست‌به‌چپ درست کار کنه."
 tags:
   - "Flutter"

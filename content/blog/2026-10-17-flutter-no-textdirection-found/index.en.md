@@ -1,7 +1,7 @@
 ---
 title: "Flutter error: No TextDirection found, and how to fix it"
 date: "2026-10-17T09:30:00+03:30"
-draft: true
+draft: false
 description: "What Flutter's No TextDirection found assertion means, the two places it usually comes from, and how to write start/end layouts that work in right-to-left languages."
 tags:
   - "Flutter"
