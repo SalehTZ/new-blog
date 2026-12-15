@@ -26,17 +26,17 @@ top of your application widget tree.
 
 <!--more-->
 
-I wrote that wording. Until July 2025, `AlignmentDirectional.resolve`, `EdgeInsetsDirectional.resolve` and the resolver for mixed border radii all checked `assert(direction != null)` and nothing else. That tells you something is null and gives you no idea what to do about it. I replaced those asserts with one shared helper, `debugCheckCanResolveTextDirection`, in three small pull requests: [#172096](https://github.com/flutter/flutter/pull/172096), [#172099](https://github.com/flutter/flutter/pull/172099) and [#172100](https://github.com/flutter/flutter/pull/172100). This post is the longer explanation behind the message.
+I wrote that wording. Until July 2025, `AlignmentDirectional.resolve`, `EdgeInsetsDirectional.resolve` and the resolver for mixed border radii all checked `assert(direction != null)` and nothing else. That tells you something is null — and nothing about what to do next. I replaced those asserts with one shared helper, `debugCheckCanResolveTextDirection`, across three small pull requests: [#172096](https://github.com/flutter/flutter/pull/172096), [#172099](https://github.com/flutter/flutter/pull/172099) and [#172100](https://github.com/flutter/flutter/pull/172100). Here's the longer story behind that message.
 
 ## What the error is telling you
 
-Layout values in Flutter come in two kinds. `EdgeInsets.only(left: 16)` always means the left side. `EdgeInsetsDirectional.only(start: 16)` means the side where reading starts: the left in English, the right in Persian, Arabic and Hebrew.
+Layout values in Flutter come in two flavors. `EdgeInsets.only(left: 16)` always means the left side. `EdgeInsetsDirectional.only(start: 16)` means the side where reading starts: the left in English, the right in Persian, Arabic and Hebrew.
 
 A directional value can't turn into a pixel offset on its own. It needs a `TextDirection`, and it takes one from the nearest `Directionality` widget above it in the tree. `MaterialApp` and `WidgetsApp` both put a `Directionality` at the top of your app, so you rarely think about it. The error appears when a directional value gets resolved somewhere that has none.
 
 ## Where it usually comes from
 
-Widget tests are the most common source. Pump a widget with no app around it and any `EdgeInsetsDirectional` inside it fails during layout:
+Widget tests are the usual suspect. Pump a widget with no app around it and any `EdgeInsetsDirectional` inside it fails during layout:
 
 ```dart
 await tester.pumpWidget(
@@ -91,11 +91,11 @@ CustomPaint(
 )
 ```
 
-`textDirection` belongs in `shouldRepaint`, otherwise the painter keeps its old layout when the direction changes. I re-ran all three snippets on Flutter 3.50.1 while publishing this, and the first one still produces the message at the top of this post, word for word.
+`textDirection` belongs in `shouldRepaint`, otherwise the painter keeps its old layout when the direction changes. I re-ran all three snippets on Flutter 3.50.1 before publishing, and the first one still throws the exact message at the top of this post, word for word.
 
 ## Why the directional classes are worth using
 
-Fixed left and right values are what break first when you add a right-to-left language. Most of them have a directional twin:
+Hard-coded left and right values are the first things to break when you add a right-to-left language. Most of them have a directional twin:
 
 | Fixed to a side | Follows reading direction |
 |---|---|
@@ -133,7 +133,7 @@ MaterialApp(
 )
 ```
 
-To test it the way users get it, set a right-to-left locale and add the Flutter localization delegates. Flutter derives the direction from the locale:
+To test it the way users actually see it, set a right-to-left locale and include Flutter's localization delegates. Flutter derives the direction from the locale:
 
 ```dart
 MaterialApp(
@@ -148,4 +148,4 @@ Both versions passed in a widget test on 3.50.1, with an `EdgeInsetsDirectional`
 
 On 3.50 the framework also fixed `WidgetSpan` ordering inside right-to-left text and the selection handles when LTR and RTL scripts mix. The details are in [what's new in Flutter 3.50](/blog/flutter-3-50-0/) — the release that deprecated `material.dart`, if you are upgrading anyway.
 
-I build Flutter apps with right-to-left layouts from the first screen, and I can fix existing apps that only half work in RTL. If you have one, [send me a brief](/hire/).
+I build Flutter apps with right-to-left layouts from the first screen, and I fix existing apps that only half work in RTL. Got one? [Send me a brief](/hire/).

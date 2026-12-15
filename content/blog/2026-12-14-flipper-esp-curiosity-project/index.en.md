@@ -26,7 +26,7 @@ aliases:
 
 Some projects start with a plan. This one started with a question: how much of a Flipper Zero can you rebuild around a single ESP32-S3, the cheapest board on your desk?
 
-This is a surface-level introduction to that curiosity project — not a deep dive. The point is to show the board, the shape of the thing, and where it is going.
+Think of this as a surface-level tour of that curiosity project — not a deep dive. The point is to show you the board, the shape of the thing, and where it's headed.
 
 ## The board
 
@@ -43,7 +43,7 @@ The heart of it is an **ESP32-S3-WROOM-1 DevKitC-1**:
 
 *The real thing: both USB-C ports, the CH9102 and the native USB, and an LED that only means "power".*
 
-Two details made this board the pick. First, the PSRAM: packet captures, SPI flash dumps, and screen buffers all want memory, and 8 MB of it costs almost nothing. Second, the dual USB-C: one port is a normal serial console, and the other is a **native USB port** that can enumerate as a HID keyboard — which is how BadUSB payloads run, no extra hardware.
+Two details made it an easy pick. First, the PSRAM: packet captures, SPI flash dumps, and screen buffers all want memory, and 8 MB of it costs almost nothing. Second, the dual USB-C: one port is a normal serial console, and the other is a **native USB port** that can enumerate as a HID keyboard — which is how BadUSB payloads run, no extra hardware.
 
 ## The shape of the device
 
@@ -98,17 +98,17 @@ The firmware is at **v0.2**, and the verified list is short but real:
 - REST API + web UI at `192.168.4.1`, UDP discovery, BLE control
 - **BadUSB** over the native USB port
 
-None of that is a stretch for an ESP32-S3. That is exactly what makes the project fun — the ceiling is higher than it looks.
+None of that is a stretch for an ESP32-S3. That's exactly what makes the project fun — the ceiling is higher than it looks.
 
 ## Still growing
 
-This is a side project, so no dates and no promises. What is next:
+This is a side project, so no dates and no promises. What's next:
 
 1. Order the Tier 1 parts for rev 2 and prove the whole stack on a breadboard under WiFi load
 2. Add the on-device UI and the real radio drivers to the firmware
 3. Finish the rev 2 schematic and lay out the carrier PCB
 4. Keep growing the Bus Pirate tools and the app
 
-It is the kind of project that teaches more than it ships. A few more curiosity projects are waiting in the drawer — this series is where they come out.
+It's the kind of project that teaches more than it ships. A few more curiosity projects are waiting in the drawer — this series is where they come out.
 
 *Everything here is for experimenting with devices I own — nothing else.*

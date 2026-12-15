@@ -13,15 +13,15 @@ categories:
 slug: "choosing-flutter-react-native-kotlin-multiplatform"
 ---
 
-Comparison posts often come from someone selling one of the options, and I sell Flutter work, so discount what I say about it accordingly. What I can offer is the list of questions I'd ask before recommending anything, including the answers that point away from Flutter.
+Let's be honest about the bias up front: comparison posts usually come from someone selling one of the options, and I sell Flutter work. So take what I say about Flutter with a grain of salt. What I can offer instead is the list of questions I actually ask before recommending a stack — including the ones where the answer isn't Flutter.
 
-I last checked the state of all three in December 2026: Flutter 3.50, React Native with the New Architecture as its default, and Compose Multiplatform 1.12 with iOS support stable since May 2025.
+Quick status check, December 2026: Flutter 3.50, React Native with the New Architecture as its default, and Compose Multiplatform 1.12 with iOS support stable since May 2025.
 
 <!--more-->
 
 ## What each one is built around
 
-Flutter draws its own interface with its own rendering engine. Your design looks the same on every device, and the same code can run on phones, tablets, desktop and the web.
+Flutter brings its own rendering engine and draws every pixel itself. Your design looks the same on every device, and the same code can run on phones, tablets, desktop and the web.
 
 React Native uses JavaScript or TypeScript and React to drive the platform's own native views. The app looks native by default, and it suits teams that already write React.
 
@@ -31,15 +31,15 @@ Kotlin Multiplatform shares code written in Kotlin. The usual setup shares the b
 
 If the design is part of what you're selling, with custom components, animation or a strong brand, Flutter fits well. You control every pixel and you don't have to negotiate with two sets of platform widgets.
 
-If the app should feel like iOS on iOS and like Android on Android, and pick up each new system look soon after it ships, React Native or native UI through Kotlin Multiplatform follows the platform more directly.
+If you want the app to feel like iOS on iOS and Android on Android — and pick up each new system look soon after it ships — React Native, or native UI with Kotlin Multiplatform, follows the platform more directly.
 
 ## 2. Who will maintain it?
 
-The code outlives the contract. A team of React developers will move faster in React Native than in anything else. An Android team that knows Kotlin will be at home in Kotlin Multiplatform. With no team yet, decide on the other four questions. Dart will look familiar to anyone who writes Java, Kotlin, C# or TypeScript.
+The code outlives the contract. A React team will be faster in React Native than anywhere else, and an Android team that already knows Kotlin will feel at home in Kotlin Multiplatform. If you don't have a team yet, let the other four questions decide. Dart will feel familiar to anyone coming from Java, Kotlin, C# or TypeScript.
 
 ## 3. Which platforms do you need?
 
-For iPhone and Android alone, all three work. Phones plus tablets, desktop and the web from one codebase is where Flutter is strongest. The smart-home control app I work on runs on phones, tablets, desktop and the web from one Flutter codebase, and [Snag](/projects/snag/), my open-source downloader, ships on Linux, Windows, macOS and Android from another.
+If you only need iPhone and Android, all three do the job. Phones plus tablets, desktop and the web from one codebase is where Flutter is strongest. The smart-home control app I work on runs on phones, tablets, desktop and the web from one Flutter codebase, and [Snag](/projects/snag/), my open-source downloader, ships on Linux, Windows, macOS and Android from another.
 
 ## 4. How much of it is a website?
 
@@ -55,6 +55,6 @@ Snag needed a small Kotlin bridge on Android to run yt-dlp through youtubedl-and
 
 ## Where I land
 
-When the answers are brand-first design, more than one platform and no existing team, I recommend Flutter. When two or more point elsewhere, such as a React team, a marketing site or a Kotlin shop, I say so.
+When the answers are brand-first design, more than one platform and no existing team, I recommend Flutter. When two or more point somewhere else — a React team, a marketing site, a Kotlin shop — I'll tell you straight.
 
-If you're not sure where your project falls, describe it in a [project brief](/hire/) and I'll tell you what I'd pick, including when it isn't Flutter.
+If you're not sure where your project lands, drop the details in a [project brief](/hire/) and I'll tell you what I'd pick — including when the answer isn't Flutter.
