@@ -1,7 +1,7 @@
 ---
 title: "Flutter, React Native or Kotlin Multiplatform? How I'd choose in 2026"
 date: "2026-10-17T09:10:00+03:30"
-draft: true
+draft: false
 description: "Five questions that decide between Flutter, React Native and Kotlin Multiplatform for a client app, from a Flutter developer who will say so when Flutter is the wrong pick."
 tags:
   - "Flutter"

@@ -1,7 +1,7 @@
 ---
 title: "فلاتر، ری‌اکت نیتیو یا Kotlin Multiplatform؟ من در ۲۰۲۶ چطور انتخاب می‌کنم"
 date: "2026-10-17T09:10:00+03:30"
-draft: true
+draft: false
 description: "پنج سوالی که بین Flutter، React Native و Kotlin Multiplatform تصمیم می‌گیره — از یه دولوپر فلاتر که وقتی فلاتر انتخاب اشتباهه، همون‌جا می‌گه."
 tags:
   - "Flutter"
